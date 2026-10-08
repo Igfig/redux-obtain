@@ -1,3 +1,5 @@
+// noinspection JSPotentiallyInvalidUsageOfThis
+
 import React, { Component } from "react"
 import { connect } from "react-redux"
 import * as actions from "./actions"
@@ -84,6 +86,8 @@ export const fetcher = (props, extraActions) => WrappedComponent =>
                     : ""
                 const requestMethod = this.props.method || "GET"
                 const requestEndpoint = endpoint || this.props.endpoint
+                if (!requestEndpoint) return new Promise()
+
                 this.networkRequest = new Promise((res, rej) =>
                     fetch(
                         `${requestEndpoint}${
