@@ -51,8 +51,7 @@ export const fetcher = (props, extraActions) => WrappedComponent =>
                     limit: config.paginationInitialLoadLimit,
                     offset: 0,
                     orderBys: config.getOrderBys(this.props.defaultOrderBys),
-                    firstLoad: true,
-                    requestBody: this.props.requestBody
+                    firstLoad: true
                 })
             }
             componentWillUnmount() {
@@ -66,17 +65,15 @@ export const fetcher = (props, extraActions) => WrappedComponent =>
                 ) {
                     this.networkRequest && this.networkRequest.cancel()
                     this.sendNetworkRequest({
-                        endpoint: this.props.endpoint,
                         limit: config.paginationInitialLoadLimit,
                         offset: 0,
                         orderBys: config.getOrderBys(this.props.defaultOrderBys),
-                        firstLoad: true,
-                        requestBody: this.props.requestBody
+                        firstLoad: true
                     })
                 }
             }
 
-            sendNetworkRequest = ({ limit, offset, orderBys, firstLoad, endpoint }) => {
+            sendNetworkRequest = ({ limit, offset, orderBys, firstLoad }) => {
                 firstLoad && this.props.requestResource(this.props.name)
                 const sort = orderBys.map(
                     item => `${item.direction === "DESC" ? "-" : ""}${item.column}`
@@ -85,7 +82,7 @@ export const fetcher = (props, extraActions) => WrappedComponent =>
                     ? qs.stringify({ limit, offset, sort })
                     : ""
                 const requestMethod = this.props.method || "GET"
-                const requestEndpoint = endpoint || this.props.endpoint
+                const requestEndpoint = this.props.endpoint
                 if (!requestEndpoint) return new Promise()
 
                 this.networkRequest = new Promise((res, rej) =>
