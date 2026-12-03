@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Fetcher should console.error other error 1`] = `
 Array [
@@ -327,25 +327,25 @@ Array [
   Array [
     "/api/zero?limit=500&offset=0",
     Object {
-      "body": undefined,
+      "body": "{}",
       "credentials": "include",
       "headers": Object {
         "Authorization": "Basic dummy_token",
         "Content-Type": "application/json",
       },
-      "method": "GET",
+      "method": "POST",
     },
   ],
   Array [
     "/api/zero?limit=500&offset=0&sort=columnKey",
     Object {
-      "body": undefined,
+      "body": "{}",
       "credentials": "include",
       "headers": Object {
         "Authorization": "Basic dummy_token",
         "Content-Type": "application/json",
       },
-      "method": "GET",
+      "method": "POST",
     },
   ],
 ]
@@ -356,25 +356,25 @@ Array [
   Array [
     "/api/zero?limit=500&offset=0",
     Object {
-      "body": undefined,
+      "body": "{}",
       "credentials": "include",
       "headers": Object {
         "Authorization": "Basic dummy_token",
         "Content-Type": "application/json",
       },
-      "method": "GET",
+      "method": "POST",
     },
   ],
   Array [
     "/api/zero?limit=150&offset=100",
     Object {
-      "body": undefined,
+      "body": "{}",
       "credentials": "include",
       "headers": Object {
         "Authorization": "Basic dummy_token",
         "Content-Type": "application/json",
       },
-      "method": "GET",
+      "method": "POST",
     },
   ],
 ]
@@ -425,13 +425,13 @@ Array [
   Array [
     "/api/zero?limit=500&offset=0",
     Object {
-      "body": undefined,
+      "body": "{}",
       "credentials": "include",
       "headers": Object {
         "Authorization": "Basic dummy_token",
         "Content-Type": "application/json",
       },
-      "method": "GET",
+      "method": "POST",
     },
   ],
 ]

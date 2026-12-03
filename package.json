@@ -32,6 +32,7 @@
     "show:coverage": "open coverage/lcov-report/index.html"
   },
   "jest": {
+    "automock": false,
     "coverageDirectory": "./coverage/",
     "collectCoverage": true,
     "collectCoverageFrom": [
@@ -40,8 +41,13 @@
     "setupFiles": [
       "./test/setup.js"
     ],
-    "testURL": "http://localhost/",
-    "automock": false
+    "snapshotFormat": {
+      "escapeString": true,
+      "printBasicPrototype": true
+    },
+    "testEnvironmentOptions": {
+      "url": "http://localhost/"
+    }
   },
   "devDependencies": {
     "@babel/cli": "^7.29.17",
@@ -52,6 +58,7 @@
     "@babel/preset-react": "^7.29.17",
     "@rollup/plugin-babel": "^7.2.0",
     "@rollup/plugin-commonjs": "^29.0.3",
+    "babel-jest": "^30.5.2",
     "babel-plugin-external-helpers": "^6.22.0",
     "babel-plugin-istanbul": "^7.0.1",
     "babel-plugin-transform-react-display-name": "^6.4.0",
@@ -70,6 +77,7 @@
     "glob": "^15.0.0",
     "istanbul": "^0.4.4",
     "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.5.2",
     "jest-fetch-mock": "^1.4.1",
     "jsdom": "^29.1.1",
     "react": "^16.10.2",
@@ -99,6 +107,9 @@
     "codecov": {
       "js-yaml": "^3.15.2",
       "teeny-request": "^10.1.4"
+    },
+    "enzyme": {
+      "cheerio": "1.0.0-rc.12"
     },
     "glob@>=9.0.0 <14.0.6": "^14.0.7",
     "minimatch@>=7.0.0 <11.0.8": "^11.0.10"
