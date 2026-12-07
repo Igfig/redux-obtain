@@ -83,7 +83,7 @@ export const fetcher = (props, extraActions) => WrappedComponent =>
                     : ""
                 const requestMethod = this.props.method || "GET"
                 const requestEndpoint = this.props.endpoint
-                if (!requestEndpoint) return new Promise()
+                if (_.isNil(requestEndpoint)) return new Promise(() => null)
 
                 this.networkRequest = new Promise((res, rej) =>
                     fetch(
