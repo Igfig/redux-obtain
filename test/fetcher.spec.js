@@ -71,6 +71,26 @@ describe("Fetcher", () => {
         expect(store.getActions()).toMatchSnapshot()
         expect(fetch.mock.calls).toMatchSnapshot()
     })
+    it("should skip request if endpoint is falsy", () => {
+        const Container = fetcher({
+            name: "NAME",
+            method: "GET"
+        })(() => <div />)
+        const store = mockStore(initialStore)
+
+        const instance = shallow(<Container store={store}/>,
+            {disableLifecycleMethods: true})
+            .dive()
+            .dive()
+            .instance()
+        const spy = jest.spyOn(instance, "sendNetworkRequest")
+
+        instance.componentDidMount()
+
+        expect(spy).toHaveBeenCalledTimes(1)
+        expect(fetch).not.toHaveBeenCalled()
+        spy.mockRestore()
+    })
     it("should dispatch unmount action on unmount", () => {
         const Container = fetcher({
             name: "NAME",
